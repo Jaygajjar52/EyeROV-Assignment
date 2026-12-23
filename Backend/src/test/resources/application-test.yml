@@ -1,0 +1,16 @@
+# Test-only values. Never reuse these credentials or this JWT secret outside tests.
+app:
+  security:
+    secret: test-only-jwt-secret-for-integration-tests-0123456789abcdef
+  bootstrap-admin:
+    username: admin
+    password: TestAdminPass123!
+  cors:
+    allowed-origins: http://localhost:5173
+  rate-limit:
+    # Disabled by default for the shared test profile; rate-limit integration tests enable it.
+    enabled: false
+
+logging:
+  level:
+    liquibase: WARN

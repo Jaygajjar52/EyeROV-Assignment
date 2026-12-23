@@ -1,0 +1,19 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Backend build output
+Backend/target/
+
+# Frontend build output (from Phase 3 onward)
+Frontend/node_modules/
+Frontend/dist/
+Frontend/.vite/
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

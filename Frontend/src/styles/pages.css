@@ -1,0 +1,265 @@
+/* Equipment detail */
+.detail-page {
+  gap: 18px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  padding: 4px 0;
+  border-radius: 6px;
+  color: #3e5873;
+  font-size: 0.83rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--teal-700);
+}
+
+.back-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+.refresh-bar {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #14b8a6, transparent);
+  background-size: 200% 100%;
+  animation: loading-slide 1s linear infinite;
+}
+
+.detail-hero {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 28px;
+  overflow: hidden;
+  border: 1px solid #dbe9e9;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #ffffff 0%, #f4fbfa 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+.detail-hero::after {
+  position: absolute;
+  top: -80px;
+  right: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.12), transparent 65%);
+  content: '';
+  pointer-events: none;
+}
+
+.detail-hero-main {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.detail-hero h1 {
+  margin: 6px 0 12px;
+  color: var(--navy-900);
+  font-size: clamp(1.75rem, 2.7vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.eyebrow-sep {
+  margin: 0 2px;
+  color: #94a3b8;
+}
+
+.detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-timestamps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 14px 0 0;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.dot-sep {
+  color: #b4c0ce;
+}
+
+.detail-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.detail-state {
+  padding-top: 8px;
+}
+
+.detail-card,
+.history-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 16px;
+}
+
+.detail-card .card-head {
+  border-bottom: 1px solid #eef2f7;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 18px 24px;
+  margin: 0;
+  padding: 20px 24px 22px;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.meta-item dt {
+  color: #6a7b91;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.meta-item dd {
+  margin: 0;
+  color: #162d45;
+  font-size: 0.9rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.timeline {
+  margin: 0;
+  padding: 6px 24px 10px;
+  border-top: 1px solid #eef2f7;
+  list-style: none;
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+}
+
+.timeline-item:not(:last-child)::before {
+  position: absolute;
+  top: 46px;
+  bottom: -14px;
+  left: 15px;
+  width: 2px;
+  background: linear-gradient(#d9e6ea, #edf3f6);
+  content: '';
+}
+
+.timeline-marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #c9ebe7;
+  border-radius: 50%;
+  background: #eff9f8;
+  color: #0f8a82;
+}
+
+.timeline-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.timeline-transition {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.timeline-created {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.timeline-arrow {
+  color: #8aa0b5;
+  font-weight: 700;
+}
+
+.timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-muted);
+  font-size: 0.77rem;
+}
+
+.timeline-meta strong {
+  color: #334e68;
+  font-weight: 650;
+}
+
+.history-card .pagination {
+  padding: 16px 24px 18px;
+}
+
+.history-state {
+  padding: 6px 24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
