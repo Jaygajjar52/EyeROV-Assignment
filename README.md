@@ -395,7 +395,6 @@ erDiagram
         varchar username UK "NOT NULL"
         varchar password_hash "NOT NULL (BCrypt)"
         timestamptz created_at "NOT NULL"
-        timestamptz updated_at "NOT NULL"
     }
 ```
 
@@ -494,7 +493,7 @@ sequenceDiagram
 
 **Bucket4j rate limits** (`RateLimitFilter` + `KeyedRateLimiter`, bounded at 10,000 keys with 10-minute idle TTL):
 - `POST /api/auth/login`: `5` requests / minute per client IP (`X-Real-IP` trusted only when `RATE_LIMIT_TRUST_PROXY=true`).
-- All other `/api/**`: `120` requests / minute per authenticated username.
+- All other `/api/**`: `120` requests / minute per authenticated username (or per client IP for unauthenticated calls).
 
 **Error matrix (RFC 9457 `ProblemDetail` JSON)**
 
@@ -539,9 +538,10 @@ Latest verified results:
 - **ESLint:** Passed with zero errors or warnings.
 
 ### Live Full-Stack Smoke Test
-Executed against the running Docker Compose stack (`http://127.0.0.1:3000`):
-- **18 / 18 checks passed** covering frontend HTML & SPA fallback, unauthenticated `401`, invalid login `401`, login `200`, types `200`, blank validation `400`, create `201` + `Location`, get `200`, search `200`, update & version bump `200`, history `200` (2 rows), stale version `409`, transition to `RETIRED` `200`, leaving `RETIRED` `409`, soft delete `204`, get after delete `404`, and second delete `404`.
-- **Two-tab WebSocket test:** Verified live update propagation into an untouched second browser session (`docs/screenshots/10-realtime-websocket/live-status-update.png`).
+Executed against the running Docker Compose stack (`http://127.0.0.1:3000`) through nginx:
+- **25 / 25 API checks passed** covering frontend HTML & SPA fallback, unauthenticated/invalid-token `401`, invalid login `401`, login `200`, types `200`, empty list pagination, blank validation `400`, create `201` + `Location`, get `200`, search/status/type filters `200`, initial history `200`, update & version bump `200`, history after update `200`, stale version `409`, transition to `RETIRED` `200`, leaving `RETIRED` `409`, retired metadata edit `200`, stale delete `409`, soft delete `204`, get/history/delete after delete `404`, and authenticated unknown route `404`.
+- **23 / 23 live browser checks passed** across two isolated browser contexts using the nginx `/ws` STOMP proxy: live create/update/delete propagation, cross-user toasts, detail status/version/history refresh, `Reconnecting` → `Live` recovery after backend container recreation, mobile header layout, and no unexpected console, page, or network errors.
+- **5 / 5 rate-limit checks passed** through nginx: per-IP login `429` + `Retry-After`, per-username API `429` + `Retry-After`, username isolation, and unauthenticated `401` while limited.
 
 ---
 

@@ -213,7 +213,10 @@ export function EquipmentListPage() {
           <EmptyState
             icon={<InboxIcon width={26} height={26} />}
             title="No matching equipment"
-            description="No equipment matches the current search and filters. Try a different search or clear the filters."
+            description={
+              'No equipment matches the current search and filters. ' +
+              'Try a different search or clear the filters.'
+            }
             action={
               <button type="button" className="btn btn-secondary" onClick={clearFilters}>
                 Clear filters

@@ -118,7 +118,8 @@ export function EquipmentFormModal({
     if (apiError.status === 409) {
       setConflict({
         message:
-          'This equipment changed on the server before your save was applied. Reload the latest version, review your changes, and save again.',
+          'This equipment changed on the server before your save was applied. ' +
+          'Reload the latest version, review your changes, and save again.',
         detail: apiError.detail,
         canReload: mode === 'edit' && Boolean(onReloadLatest),
       });

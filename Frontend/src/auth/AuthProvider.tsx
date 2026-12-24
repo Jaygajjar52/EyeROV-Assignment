@@ -31,7 +31,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return response;
   }, []);
 
-  // Clear the session automatically when the access token expires.
   useEffect(() => {
     if (!session) {
       return undefined;
@@ -52,7 +51,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(timerId);
   }, [session]);
 
-  // Any authenticated request that returns 401 clears the local session.
   useEffect(() => {
     if (!session) {
       return undefined;

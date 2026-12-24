@@ -53,10 +53,6 @@ export function isAbortError(error: unknown): boolean {
   );
 }
 
-export function isApiError(error: unknown): error is ApiError {
-  return error instanceof ApiError;
-}
-
 export function toApiError(error: unknown): ApiError {
   return error instanceof ApiError ? error : ApiError.network();
 }
